@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #e8ecef;
+        }
+        .form-container {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f4ff 100%);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 86, 179, 0.2);
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        label.field-label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: #2b2b2b;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #6ab39f;
+            border-radius: 6px;
+            background-color: #e6f0fa;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        input[type="text"]:hover,
+        input[type="email"]:hover,
+        input[type="number"]:hover,
+        select:hover {
+            border-color: #0056b3;
+            box-shadow: 0 0 8px rgba(0, 86, 179, 0.2);
+        }
+        .radio-group, .checkbox-group {
+            margin-bottom: 18px;
+        }
+        .radio-group .option, .checkbox-group .option {
+            display: inline-block;
+            margin-right: 25px;
+            white-space: nowrap;
+        }
+        .radio-group .option input, .checkbox-group .option input {
+            margin-right: 6px;
+        }
+        .radio-group .option label, .checkbox-group .option label {
+            display: inline;
+            font-weight: normal;
+            color: #2b2b2b;
+        }
+        .checkbox-group .advanced-option {
+            display: block;
+            margin-top: 10px;
+            margin-left: 120px;
+        }
+        .btn-group {
+            text-align: center;
+            margin-top: 20px;
+        }
+        button {
+            padding: 12px 24px;
+            margin: 0 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            color: #fff;
+            font-weight: 500;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        button[type="submit"] {
+            background-color: #0056b3;
+        }
+        button[type="submit"]:hover {
+            background-color: #003d82;
+            transform: translateY(-2px);
+        }
+        button[type="reset"] {
+            background-color: #e65b50;
+        }
+        button[type="reset"]:hover {
+            background-color: #c94b41;
+            transform: translateY(-2px);
+        }
+        .error {
+            color: #c94b41;
+            font-size: 0.9em;
+            margin-top: 5px;
+            display: none;
+        }
+        input:invalid, select:invalid {
+            border-color: #c94b41;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Registration Form</h2>
+        <form id="registrationForm" novalidate>
+            <div class="form-group">
+                <label for="name" class="field-label">Name:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="age" class="field-label">Age:</label>
+                <input type="number" id="age" name="age" min="1" max="120" required>
+                <div id="ageError" class="error">Please enter an age between 1 and 120.</div>
+            </div>
+            <div class="form-group">
+                <label for="year" class="field-label">Year of College:</label>
+                <select id="year" name="year" required>
+                    <option value="" disabled selected>Select your year</option>
+                    <option value="1">1st Year</option>
+                    <option value="2">2nd Year</option>
+                    <option value="3">3rd Year</option>
+                    <option value="4">4th Year</option>
+                </select>
+                <div id="yearError" class="error">Please select a valid college year.</div>
+            </div>
+            <div class="form-group">
+                <label for="branch" class="field-label">Branch:</label>
+                <input type="text" id="branch" name="branch" required>
+            </div>
+            <div class="form-group">
+                <label for="specialization" class="field-label">Specialization:</label>
+                <input type="text" id="specialization" name="specialization" required>
+            </div>
+            <div class="form-group">
+                <label for="email" class="field-label">Email:</label>
+                <input type="email" id="email" name="email" required pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$">
+                <div id="emailError" class="error">Please enter a valid email address.</div>
+            </div>
+            <div class="radio-group">
+                <label class="field-label" style="display: inline; margin-right: 10px;">Gender:</label>
+                <div class="option">
+                    <input type="radio" id="male" name="gender" value="Male" required>
+                    <label for="male">Male</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="female" name="gender" value="Female">
+                    <label for="female">Female</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="other" name="gender" value="Other">
+                    <label for="other">Other</label>
+                </div>
+            </div>
+            <div class="checkbox-group">
+                <label class="field-label" style="display: inline; margin-right: 10px;">Courses Offered:</label>
+                <div class="option">
+                    <input type="checkbox" id="javascript" name="courses" value="JavaScript">
+                    <label for="javascript">JavaScript</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="css" name="courses" value="CSS">
+                    <label for="css">CSS</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="python1" name="courses" value="Python">
+                    <label for="python1">Python</label>
+                </div>
+                <div class="advanced-option">
+                    <input type="checkbox" id="python2" name="courses" value="Python Advanced">
+                    <label for="python2">Python Advanced</label>
+                </div>
+            </div>
+            <div class="btn-group">
+                <button type="submit">Submit</button>
+                <button type="reset" onclick="resetForm()">Reset</button>
+            </div>
+        </form>
+    </div>
+    <script>
+        function resetForm() {
+            const form = document.getElementById('registrationForm');
+            form.reset();
+            // Clear error messages and invalid states
+            const errors = document.querySelectorAll('.error');
+            const inputs = document.querySelectorAll('input, select');
+            errors.forEach(error => error.style.display = 'none');
+            inputs.forEach(input => input.classList.remove('invalid'));
+        }
+
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email');
+            const age = document.getElementById('age');
+            const year = document.getElementById('year');
+            const emailError = document.getElementById('emailError');
+            const ageError = document.getElementById('ageError');
+            const yearError = document.getElementById('yearError');
+            
+            let isValid = true;
+
+            // Email validation
+            const emailPattern = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
+            if (!emailPattern.test(email.value)) {
+                emailError.style.display = 'block';
+                email.classList.add('invalid');
+                isValid = false;
+            } else {
+                emailError.style.display = 'none';
+                email.classList.remove('invalid');
+            }
+
+            // Age validation
+            if (age.value < 1 || age.value > 120) {
+                ageError.style.display = 'block';
+                age.classList.add('invalid');
+                isValid = false;
+            } else {
+                ageError.style.display = 'none';
+                age.classList.remove('invalid');
+            }
+
+            // Year validation
+            if (!['1', '2', '3', '4'].includes(year.value)) {
+                yearError.style.display = 'block';
+                year.classList.add('invalid');
+                isValid = false;
+            } else {
+                yearError.style.display = 'none';
+                year.classList.remove('invalid');
+            }
+
+            if (isValid) {
+                alert('Form submitted successfully!');
+                resetForm();
+            }
+        });
+
+        // Real-time validation
+        document.getElementById('email').addEventListener('input', function() {
+            const emailError = document.getElementById('emailError');
+            const emailPattern = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
+            if (!emailPattern.test(this.value) && this.value !== '') {
+                emailError.style.display = 'block';
+                this.classList.add('invalid');
+            } else {
+                emailError.style.display = 'none';
+                this.classList.remove('invalid');
+            }
+        });
+
+        document.getElementById('age').addEventListener('input', function() {
+            const ageError = document.getElementById('ageError');
+            if (this.value < 1 || this.value > 120) {
+                ageError.style.display = 'block';
+                this.classList.add('invalid');
+            } else {
+                ageError.style.display = 'none';
+                this.classList.remove('invalid');
+            }
+        });
+
+        document.getElementById('year').addEventListener('change', function() {
+            const yearError = document.getElementById('yearError');
+            if (!['1', '2', '3', '4'].includes(this.value)) {
+                yearError.style.display = 'block';
+                this.classList.add('invalid');
+            } else {
+                yearError.style.display = 'none';
+                this.classList.remove('invalid');
+            }
+        });
+    </script>
+</body>
+</html>
